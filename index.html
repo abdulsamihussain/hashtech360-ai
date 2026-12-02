@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Hashtech360 AI</title><link rel="icon" href="logo.png"><style>
+:root{--or:#E8731A;--or2:#c85f0f;--bg:#ffffff;--sf:#f6f4f1;--tx:#1a1a1a;--mu:#6b6560;--bd:#e6e1db;--ub:#1a1a1a;--ut:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--sf:#1e1e1e;--tx:#f2efeb;--mu:#a09a93;--bd:#2d2d2d;--ub:#E8731A;--ut:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--sf:#1e1e1e;--tx:#f2efeb;--mu:#a09a93;--bd:#2d2d2d;--ub:#E8731A;--ut:#fff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.app{display:flex;flex-direction:column;height:100%;max-width:860px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--bd);gap:8px}
+.lg{background:#fff;border-radius:8px;padding:2px 6px;display:flex}
+.lg img{height:34px;display:block}
+.btn{font:600 13px system-ui,sans-serif;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--or);color:var(--or)}
+.modes{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;border-bottom:1px solid var(--bd)}
+.modes .btn.on{background:var(--or);border-color:var(--or);color:#fff}
+#log{flex:1;overflow-y:auto;padding:18px 16px}
+.hero{text-align:center;margin-top:6vh}
+.hero .lg{display:inline-flex;padding:8px 14px}.hero img{height:64px}
+.hero h1{font-size:26px;margin:18px 0 6px}.hero p{color:var(--mu);margin:0 0 22px;font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left}
+.card{font:14px system-ui,sans-serif;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;color:var(--tx)}
+.card:hover{border-color:var(--or)}.card b{display:block;color:var(--or);margin-bottom:4px}
+.msg{display:flex;gap:10px;margin:14px 0}
+.msg.u{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font:700 16px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.bub{max-width:82%;padding:10px 14px;border-radius:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.u .bub{background:var(--ub);color:var(--ut);border-bottom-right-radius:4px}
+.a .bub{background:var(--sf);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.bub pre{background:#111;color:#f3f3f3;padding:10px;border-radius:8px;overflow-x:auto;margin:8px 0;white-space:pre}
+.bub code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+.bub :not(pre)>code{background:rgba(232,115,26,.15);padding:1px 5px;border-radius:4px}
+.cp{font:12px system-ui,sans-serif;color:var(--mu);background:none;border:0;cursor:pointer;margin-top:6px;padding:0}.cp:hover{color:var(--or)}
+.bar{padding:10px 16px 14px;border-top:1px solid var(--bd)}
+.box{display:flex;gap:8px;align-items:flex-end;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:8px}
+.box:focus-within{border-color:var(--or)}
+textarea{flex:1;border:0;outline:0;background:transparent;color:var(--tx);font:16px Georgia,serif;resize:none;max-height:150px;padding:6px}
+.send{background:var(--or);color:#fff;border:0;border-radius:12px;width:42px;height:42px;font-size:20px;cursor:pointer;flex:none}
+.send:disabled{opacity:.5;cursor:default}.send:hover:not(:disabled){background:var(--or2)}
+.ft{text-align:center;font:11px system-ui,sans-serif;color:var(--mu);margin-top:8px}
+
+[hidden]{display:none!important}
+.lw{display:flex;min-height:100%;align-items:center;justify-content:center;padding:20px}
+.lc{width:100%;max-width:360px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:24px;text-align:center}
+.lc img{height:48px}.lc h2{margin:16px 0}
+input.f{width:100%;padding:12px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+input.f:focus{outline:0;border-color:var(--or)}
+.pbtn{width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:var(--or);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+.pbtn:hover{background:var(--or2)}
+.err{color:#d93025;font:13px system-ui,sans-serif;margin-top:10px;min-height:16px}
+.who{font:13px system-ui,sans-serif;color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.pn{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:20px;width:100%;max-width:560px;max-height:85vh;overflow:auto;font-family:system-ui,sans-serif}
+.pn h3{margin:0 0 12px}.ar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.ar input{flex:1;min-width:130px}
+.ur{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.ur span{flex:1;min-width:120px;font-size:14px}
+.ur .btn{padding:5px 10px;font-size:12px}
+</style></head><body><div id="login" class="lw" hidden><div class="lc"><div class="lg" style="display:inline-flex"><img src="logo.png" alt="Hashtech360"></div><h2>Sign in</h2>
+<input class="f" id="lu" placeholder="Login ID" autocomplete="username"><input class="f" id="lp" type="password" placeholder="Password" autocomplete="current-password">
+<button class="pbtn" id="lb">Login</button><div class="err" id="le"></div></div></div>
+
+<div class="app" id="app" hidden>
+<header><div class="lg"><img src="logo.png" alt="Hashtech360"></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="who" id="who"></span><button class="btn" id="adm" hidden>Admin</button><button class="btn" id="th">Theme</button><button class="btn" id="nw">+ New chat</button><button class="btn" id="lo">Logout</button></div></header>
+<div class="modes" id="modes"></div><div id="log"></div>
+<div class="bar"><div class="box"><textarea id="in" rows="1" placeholder="Message Hashtech360 AI…"></textarea><button class="send" id="sd" aria-label="Send">➤</button></div><div class="ft">Hashtech360 AI can make mistakes. Check important info.</div></div>
+</div>
+
+<div class="ov" id="ap" hidden><div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Team access</h3><button class="btn" id="ac">Close</button></div>
+<div class="ar"><input class="f" id="au" placeholder="New login ID"><input class="f" id="apw" placeholder="Password (min 6)"><button class="pbtn" id="aa" style="width:auto;padding:10px 18px;margin:6px 0">Add</button></div>
+<div class="err" id="ae"></div><div id="ut"></div></div></div>
+
+<script>
+var MODES={chat:"Chat",ideas:"Ideas",image:"Image prompts",code:"Code"};
+var SUG=[["Brainstorm","Give me 10 startup ideas for Pakistan using AI","ideas"],["Image prompt","A futuristic Karachi skyline at sunset in orange and black tones","image"],["Write","Write a professional LinkedIn post announcing our new tech service","chat"],["Code","Build a simple to-do list web page in HTML, CSS and JS","code"]];
+var me=null,mode="chat",hist=[],busy=false,$=function(i){return document.getElementById(i)};
+async function api(p,o){o=o||{};var r=await fetch(p,{method:o.m||"GET",headers:{"content-type":"application/json"},body:o.b?JSON.stringify(o.b):undefined});var d=await r.json().catch(function(){return{}});if(!r.ok){var e=new Error(d.error||"Error");e.status=r.status;throw e}return d}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function md(s){s=esc(s);s=s.replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g,function(m,c){return"<pre><code>"+c+"</code></pre>"});
+s=s.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+return s.replace(/^#{1,6}\s+(.+)$/gm,"<strong>$1</strong>").replace(/^[-*]\s+/gm,"• ")}
+function key(){return"h360_"+me.username}
+function save(){try{localStorage.setItem(key(),JSON.stringify(hist))}catch(e){}}
+function loadH(){hist=[];try{hist=JSON.parse(localStorage.getItem(key())||"[]")}catch(e){}}
+function show(u){me=u;$("login").hidden=!!u;$("app").hidden=!u;if(u){$("who").textContent=u.username;$("adm").hidden=u.role!=="admin";loadH();drawModes();render()}else hist=[]}
+function drawModes(){var m=$("modes");m.innerHTML="";Object.keys(MODES).forEach(function(k){var b=document.createElement("button");b.className="btn"+(k===mode?" on":"");b.textContent=MODES[k];b.onclick=function(){mode=k;drawModes()};m.appendChild(b)})}
+function row(role,text){var r=document.createElement("div");r.className="msg "+(role==="user"?"u":"a");
+if(role!=="user"){var a=document.createElement("div");a.className="av";a.textContent="#";r.appendChild(a)}
+var w=document.createElement("div");w.style.maxWidth="82%";var b=document.createElement("div");b.className="bub";b.style.maxWidth="100%";b.innerHTML=md(text);w.appendChild(b);
+if(role!=="user"){var c=document.createElement("button");c.className="cp";c.textContent="Copy";c.onclick=function(){try{navigator.clipboard.writeText(b.innerText);c.textContent="Copied"}catch(e){}};w.appendChild(c)}
+r.appendChild(w);$("log").appendChild(r);return b}
+function render(){var l=$("log");l.innerHTML="";
+if(!hist.length){var h=document.createElement("div");h.className="hero";h.innerHTML='<div class="lg"><img src="logo.png" alt=""></div><h1>How can I help you today?</h1><p>Where Innovation Thrives</p><div class="cards"></div>';l.appendChild(h);
+SUG.forEach(function(s){var c=document.createElement("div");c.className="card";c.innerHTML="<b>"+s[0]+"</b>"+esc(s[1]);c.onclick=function(){mode=s[2];drawModes();send(s[1])};h.querySelector(".cards").appendChild(c)})}
+else hist.forEach(function(m){row(m.role,m.content)});l.scrollTop=l.scrollHeight}
+async function send(text){text=(text||$("in").value).trim();if(!text||busy)return;$("in").value="";$("in").style.height="auto";
+if(!hist.length)$("log").innerHTML="";hist.push({role:"user",content:text});row("user",text);
+var b=row("assistant","…");busy=true;$("sd").disabled=true;
+try{var d=await api("/api/chat",{m:"POST",b:{messages:hist,mode:mode}});hist.push({role:"assistant",content:d.text});save()}
+catch(e){hist.pop();if(e.status===401){show(null);$("le").textContent="Session khatam, dobara login karein";return}b.textContent=e.message}
+busy=false;$("sd").disabled=false;if(hist.length)render()}
+$("lb").onclick=async function(){try{show(await api("/api/login",{m:"POST",b:{username:$("lu").value,password:$("lp").value}}));$("lp").value="";$("le").textContent=""}catch(e){$("le").textContent=e.message}};
+$("lp").onkeydown=function(e){if(e.key==="Enter")$("lb").click()};
+$("lo").onclick=async function(){try{await api("/api/logout",{m:"POST"})}catch(e){}show(null)};
+$("sd").onclick=function(){send()};
+$("in").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+$("in").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,150)+"px"};
+$("nw").onclick=function(){if(busy)return;hist=[];save();render()};
+$("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
+async function loadUsers(){var us=await api("/api/users"),t=$("ut");t.innerHTML="";
+us.forEach(function(u){var r=document.createElement("div");r.className="ur";var n=document.createElement("span");n.textContent=u.username+" ("+u.role+")"+(u.active?"":" – disabled");r.appendChild(n);
+var acts=[["Reset pw",async function(){var p=prompt("New password for "+u.username+" (min 6)");if(p)await api("/api/users/"+u.username,{m:"PATCH",b:{password:p}})}]];
+if(u.role!=="admin"){acts.push([u.active?"Disable":"Enable",function(){return api("/api/users/"+u.username,{m:"PATCH",b:{active:!u.active}})}]);acts.push(["Delete",async function(){if(confirm("Delete "+u.username+"?"))await api("/api/users/"+u.username,{m:"DELETE"})}])}
+acts.forEach(function(a){var b=document.createElement("button");b.className="btn";b.textContent=a[0];b.onclick=async function(){try{await a[1]();loadUsers()}catch(e){alert(e.message)}};r.appendChild(b)});t.appendChild(r)})}
+$("adm").onclick=function(){$("ap").hidden=false;$("ae").textContent="";loadUsers()};
+$("ac").onclick=function(){$("ap").hidden=true};
+$("aa").onclick=async function(){try{await api("/api/users",{m:"POST",b:{username:$("au").value,password:$("apw").value}});$("au").value="";$("apw").value="";$("ae").textContent="";loadUsers()}catch(e){$("ae").textContent=e.message}};
+api("/api/me").then(show).catch(function(){show(null)});
+</script>
+</body></html>

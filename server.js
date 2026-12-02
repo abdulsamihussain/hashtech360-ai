@@ -1,12 +1,24 @@
 const express=require('express'),bcrypt=require('bcryptjs'),crypto=require('crypto'),fs=require('fs'),path=require('path');
 const app=express();app.set('trust proxy',true);app.use(express.json({limit:'1mb'}));
+const {ADMIN_USER='admin',ADMIN_PASS,ANTHROPIC_API_KEY,PORT=3000,MODEL='claude-sonnet-5-5',DATABASE_URL}=process.env;
 const DB=path.join(__dirname,'users.json');
-let users=fs.existsSync(DB)?JSON.parse(fs.readFileSync(DB)):[];
-const saveU=()=>fs.writeFileSync(DB,JSON.stringify(users,null,2));
-const {ADMIN_USER='admin',ADMIN_PASS,ANTHROPIC_API_KEY,PORT=3000,MODEL='claude-sonnet-5-5'}=process.env;
-if(!users.some(u=>u.role==='admin')){
-  if(!ADMIN_PASS){console.error('.env mein ADMIN_PASS set karein');process.exit(1)}
-  users.push({username:ADMIN_USER.toLowerCase(),hash:bcrypt.hashSync(ADMIN_PASS,10),role:'admin',active:true,created:Date.now()});saveU();
+let users=[],pool=null;
+const saveU=()=>{
+  if(pool)pool.query("insert into kv(k,v) values('users',$1) on conflict(k) do update set v=excluded.v",[JSON.stringify(users)]).catch(e=>console.error('DB save failed:',e.message));
+  else fs.writeFileSync(DB,JSON.stringify(users,null,2));
+};
+async function init(){
+  if(DATABASE_URL){
+    const {Pool}=require('pg');
+    pool=new Pool({connectionString:DATABASE_URL,ssl:/render\.com/.test(DATABASE_URL)?{rejectUnauthorized:false}:undefined});
+    await pool.query('create table if not exists kv(k text primary key,v jsonb)');
+    const r=await pool.query("select v from kv where k='users'");
+    users=r.rows[0]?r.rows[0].v:[];
+  }else if(fs.existsSync(DB))users=JSON.parse(fs.readFileSync(DB));
+  if(!users.some(u=>u.role==='admin')){
+    if(!ADMIN_PASS)throw new Error('ADMIN_PASS set karein');
+    users.push({username:ADMIN_USER.toLowerCase(),hash:bcrypt.hashSync(ADMIN_PASS,10),role:'admin',active:true,created:Date.now()});saveU();
+  }
 }
 const sessions=new Map(),fails=new Map();
 const ck=r=>Object.fromEntries((r.headers.cookie||'').split(';').map(c=>c.trim().split('=')).filter(a=>a[0]));
@@ -69,5 +81,6 @@ app.post('/api/chat',auth,async(req,res)=>{
     res.json({text:d.content.filter(c=>c.type==='text').map(c=>c.text).join('')});
   }catch(e){res.status(502).json({error:'AI se connection nahi ho saka'})}
 });
-app.use(express.static(path.join(__dirname,'public')));
-app.listen(PORT,()=>console.log('Hashtech360 AI chal raha hai: http://localhost:'+PORT));
+app.get('/',(q,r)=>r.sendFile(path.join(__dirname,'index.html')));
+app.get('/logo.png',(q,r)=>r.sendFile(path.join(__dirname,'logo.png')));
+init().then(()=>app.listen(PORT,()=>console.log('Hashtech360 AI chal raha hai, port '+PORT))).catch(e=>{console.error(e.message);process.exit(1)});
