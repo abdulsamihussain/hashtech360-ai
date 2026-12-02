@@ -1,0 +1,1 @@
+{"name":"hashtech360-ai","version":"1.0.0","private":true,"scripts":{"start":"node --env-file=.env server.js"},"dependencies":{"bcryptjs":"^2.4.3","express":"^4.19.2"}}
